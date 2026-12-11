@@ -1,8 +1,12 @@
+"use client"
 import DonateForm from "@/components/donor/DonateForm";
+import { useSearchParams } from "next/navigation";
 import React from "react";
 import { FaHandHoldingHeart } from "react-icons/fa";
 
 const DonatePage = () => {
+   const searchParams = useSearchParams();
+  const helpSeekerId = searchParams.get("requestId") || "";
   return (
     <main className="min-h-screen bg-[#F8F9FA] px-4 py-8">
       <div className="mx-auto max-w-2xl">
@@ -22,7 +26,7 @@ const DonatePage = () => {
         </div>
 
         <div className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm sm:p-6">
-          <DonateForm />
+          <DonateForm helpSeekerId={helpSeekerId}/>
         </div>
       </div>
     </main>

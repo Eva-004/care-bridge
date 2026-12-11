@@ -13,6 +13,8 @@ interface DonationData {
     amount: number;
     email: string;
     phone: string;
+    helpSeekerId?: string | null;
+    helpSeekerName?: string | null;
 }
 
 interface Category {
@@ -51,6 +53,7 @@ const DonationTable = ({ donations }: DonationTableProps) => {
                             <Table.Column>Amount</Table.Column>
                             <Table.Column>Email</Table.Column>
                             <Table.Column>Phone</Table.Column>
+                            <Table.Column>Help Seeker</Table.Column>
                         </Table.Header>
 
                         <Table.Body>
@@ -64,9 +67,11 @@ const DonationTable = ({ donations }: DonationTableProps) => {
 
                                     <Table.Cell>
                                         <span className="rounded-full bg-[#F8F9FA] px-3 py-1 text-xs font-medium text-[#0F4C5C]">
-                                            {categories.find(
-                                                (cat) => cat._id === donation.category
-                                            )?.name || "Unknown"}
+                                            {donation.category
+                                                ? categories.find(
+                                                    (cat) => cat._id === donation.category
+                                                )?.name || "Unknown"
+                                                : "Specific Help"}
                                         </span>
                                     </Table.Cell>
 
@@ -92,6 +97,20 @@ const DonationTable = ({ donations }: DonationTableProps) => {
                                         <span className="text-gray-600">
                                             {donation.phone}
                                         </span>
+                                    </Table.Cell>
+                                    <Table.Cell>
+                                        {donation.helpSeekerId ? (
+                                            <div>
+                                                <p className="font-medium text-[#0F4C5C]">
+                                                    {donation.helpSeekerName}
+                                                </p>
+                                                <p className="text-xs text-gray-400">
+                                                    ID: {donation.helpSeekerId}
+                                                </p>
+                                            </div>
+                                        ) : (
+                                            <span className="text-gray-400">General Donation</span>
+                                        )}
                                     </Table.Cell>
                                 </Table.Row>
                             ))}

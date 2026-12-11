@@ -20,9 +20,11 @@ interface Category {
   _id: string;
   name: string;
 }
+interface DonateFormProps {
+  helpSeekerId?: string;
+}
 
-
-const DonateForm = () => {
+const DonateForm = ({ helpSeekerId }: DonateFormProps) => {
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -54,11 +56,14 @@ const DonateForm = () => {
 
     const donationData = {
       name: String(formData.get("name")),
-      category: String(formData.get("category")),
+      category: helpSeekerId
+        ? ""
+        : String(formData.get("category")),
       purpose: String(formData.get("purpose") || ""),
       amount: Number(formData.get("amount")),
       phone: String(formData.get("phone")),
       email: user?.email,
+      helpSeekerId: helpSeekerId || null,
     };
 
     try {
@@ -96,24 +101,26 @@ const DonateForm = () => {
             <FieldError />
           </TextField>
 
-          <div className="w-full">
-            <Label>Donation Category</Label>
-            <select
-              name="category"
-              required
-              defaultValue=""
-              className="mt-1.5 h-10 w-full rounded-lg border border-gray-300 bg-white px-3 text-sm text-gray-700 outline-none transition focus:border-[#0F4C5C] focus:ring-2 focus:ring-[#0F4C5C]/10"
-            >
-              <option value="" disabled>
-                Select category
-              </option>
-              {categories.map((category) => (
-                <option key={category._id} value={category._id}>
-                  {category.name}
+          {!helpSeekerId && (
+            <div className="w-full">
+              <Label>Donation Category</Label>
+              <select
+                name="category"
+                required
+                defaultValue=""
+                className="mt-1.5 h-10 w-full rounded-lg border border-gray-300 bg-white px-3 text-sm text-gray-700 outline-none transition focus:border-[#0F4C5C] focus:ring-2 focus:ring-[#0F4C5C]/10"
+              >
+                <option value="" disabled>
+                  Select category
                 </option>
-              ))}
-            </select>
-          </div>
+                {categories.map((category) => (
+                  <option key={category._id} value={category._id}>
+                    {category.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
 
           <TextField name="purpose" className="w-full">
             <Label>Specific Purpose (Optional)</Label>

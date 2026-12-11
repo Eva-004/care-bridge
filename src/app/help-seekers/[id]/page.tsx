@@ -17,6 +17,7 @@ import {
   FaBoxOpen,
   FaMapMarkerAlt,
   FaExclamationCircle,
+  FaHandHoldingHeart,
 } from "react-icons/fa";
 
 type HelpRequest = {
@@ -203,7 +204,13 @@ const HelpSeekerDetailsPage = () => {
                 </p>
               </div>
             </section>
-
+            <Link
+              href={`/donate?requestId=${id}`}
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0F4C5C] px-6 py-3 font-semibold text-white transition hover:bg-[#0B3C49] sm:w-fit"
+            >
+              <FaHandHoldingHeart />
+              Donate to This Seeker
+            </Link>
             <RequestAttachment documents={request.documents || []} />
           </div>
         </Card>
