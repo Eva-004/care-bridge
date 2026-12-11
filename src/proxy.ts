@@ -24,6 +24,9 @@ export const config = {
     "/dashboard/donor/:path*",
     "/dashboard/admin/:path*",
     "/donate",
-    "/help-request"
+    "/help-request",
+    "/help-seekers/:path+",
+    "/campaign/:path+",
+    
   ],
 };
