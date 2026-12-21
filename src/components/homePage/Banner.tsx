@@ -1,9 +1,66 @@
+
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { FiArrowRight, FiHeart, FiUsers } from "react-icons/fi";
 import { HiOutlineHandRaised } from "react-icons/hi2";
+import { getStats } from "@/lib/fetchData";
+
+interface Stats {
+  peopleHelped: number;
+  helpRequests: number;
+  successfulDonations: number;
+  verifiedSupport: number;
+}
 
 const Banner = () => {
+  const [stats, setStats] = useState<Stats>({
+    peopleHelped: 0,
+    helpRequests: 0,
+    successfulDonations: 0,
+    verifiedSupport: 0,
+  });
+
+  useEffect(() => {
+    const fetchStats = async () => {
+      try {
+        const data = await getStats();
+        setStats(data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchStats();
+  }, []);
+
+  const statistics = [
+    {
+      icon: <FiUsers className="text-3xl text-[#0F4C5C]" />,
+      value: stats.peopleHelped,
+      label: "People Helped",
+    },
+    {
+      icon: <FiHeart className="text-3xl text-[#E36414]" />,
+      value: stats.helpRequests,
+      label: "Help Requests",
+    },
+    {
+      icon: (
+        <HiOutlineHandRaised className="text-3xl text-[#0F4C5C]" />
+      ),
+      value: stats.successfulDonations,
+      label: "Successful Donations",
+    },
+    {
+      icon: <FiHeart className="text-3xl text-[#E36414]" />,
+      value: `${stats.verifiedSupport}%`,
+      label: "Verified Support",
+    },
+  ];
+
   return (
     <section className="bg-[#F8F9FA] w-11/12 mx-auto py-4">
       <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2">
@@ -62,37 +119,26 @@ const Banner = () => {
       </div>
 
       <div className="mx-auto mt-10 grid max-w-5xl grid-cols-2 gap-4 rounded-2xl bg-white p-5 shadow-sm md:grid-cols-4 md:p-7">
-        <div className="flex items-center gap-3">
-          <FiUsers className="text-3xl text-[#0F4C5C]" />
-          <div>
-            <h3 className="font-bold text-[#0F4C5C]">1,250+</h3>
-            <p className="text-sm text-[#1D2D44]/60">People Helped</p>
-          </div>
-        </div>
+        {statistics.map((item) => (
+          <div
+            key={item.label}
+            className="flex items-center gap-3"
+          >
+            {item.icon}
 
-        <div className="flex items-center gap-3">
-          <FiHeart className="text-3xl text-[#E36414]" />
-          <div>
-            <h3 className="font-bold text-[#0F4C5C]">850+</h3>
-            <p className="text-sm text-[#1D2D44]/60">Help Requests</p>
-          </div>
-        </div>
+            <div>
+              <h3 className="font-bold text-[#0F4C5C]">
+                {typeof item.value === "number"
+                  ? item.value.toLocaleString()
+                  : item.value}
+              </h3>
 
-        <div className="flex items-center gap-3">
-          <HiOutlineHandRaised className="text-3xl text-[#0F4C5C]" />
-          <div>
-            <h3 className="font-bold text-[#0F4C5C]">320+</h3>
-            <p className="text-sm text-[#1D2D44]/60">Successful Donations</p>
+              <p className="text-sm text-[#1D2D44]/60">
+                {item.label}
+              </p>
+            </div>
           </div>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <FiHeart className="text-3xl text-[#E36414]" />
-          <div>
-            <h3 className="font-bold text-[#0F4C5C]">100%</h3>
-            <p className="text-sm text-[#1D2D44]/60">Verified Support</p>
-          </div>
-        </div>
+        ))}
       </div>
     </section>
   );

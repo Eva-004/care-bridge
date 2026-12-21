@@ -193,3 +193,15 @@ export const getMyDonationHistory = async (userId: string) => {
 
     return await res.json();
 };
+
+export const getStats = async () => {
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_SERVER_URL}/stats`
+  );
+
+  if (!res.ok) {
+    throw new Error("Failed to fetch statistics");
+  }
+
+  return res.json();
+};
