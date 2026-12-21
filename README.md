@@ -7,7 +7,7 @@ It connects people who need help with those who are willing to give, making the 
 🌐 **Live Demo:** [CareBridge](https://care-bridge-zeta.vercel.app/)
 
 
-## ✨ Core Features
+##  Core Features
 
 ### 1. Help Request Management
 - Users can submit financial assistance requests based on their needs.
@@ -75,7 +75,6 @@ CareBridge will continue to grow with features focused on accessibility, communi
 - **Volunteer Management:** Introduce a volunteer role to help organize campaigns and coordinate community support activities.
 - **Real-Time Chat:** Enable direct communication between relevant users for better coordination.
 - **Voice-Based Form Submission:** Allow users to fill out help request forms using voice input, especially those who have difficulty typing.
-- **Expanded Campaigns:** Organize campaigns across different locations and communities.
 - **Improved Accessibility:** Make the platform easier to use for people with different technical abilities.
 
 ## 🛠️ Technologies Used
@@ -121,13 +120,13 @@ Make sure you have the following installed:
 Clone the main project:
 
 ```bash
-git clone https://github.com/Eva-004/care-bridge-server.git
+git clone https://github.com/Eva-004/care-bridge.git
 ```
 
 Clone the backend:
 
 ```bash
-git clone YOUR_SERVER_REPOSITORY_URL
+git clone https://github.com/Eva-004/care-bridge-server.git
 ```
 
 ### 2. Install Dependencies
@@ -140,7 +139,7 @@ npm install
 
 ### 3. Configure Environment Variables
 
-Create a `.env.local` file in the main project directory and configure the required environment variables:
+Create a `.env` file in the main project directory and configure the required environment variables:
 
 ```env
 NEXT_PUBLIC_API_URL=http://localhost:5000
@@ -150,11 +149,10 @@ Create a `.env` file in the backend directory:
 
 ```env
 PORT=5000
-MONGODB_URI=your_mongodb_connection_string
-DB_NAME=carebridge
+MONGODB_URI=?
+DB_NAME=?
 ```
 
-Add any additional authentication, payment, and service credentials required by your implementation.
 
 ### 4. Run the Backend
 
