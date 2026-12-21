@@ -65,7 +65,7 @@ const RecentActivities = ({ activities, role }: RecentActivitiesProps) => {
                 </div>
             ) : (
                 <div>
-                    {activities.slice(0, 5).map((item) => (
+                    {activities.slice(0, 3).map((item) => (
                         <div
                             key={item._id}
                             className="flex items-center justify-between gap-3 border-b border-gray-100 px-5 py-4 last:border-0"
@@ -104,7 +104,7 @@ const RecentActivities = ({ activities, role }: RecentActivitiesProps) => {
 
             <div className="mt-auto border-t border-gray-100 bg-[#F8FAFB] px-5 py-3">
                 <p className="text-center text-xs text-gray-500">
-                    Showing your 5 latest activities
+                    Showing your 3 latest activities
                 </p>
             </div>
         </Card>

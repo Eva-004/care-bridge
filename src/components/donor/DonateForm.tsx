@@ -15,6 +15,7 @@ import {
 import { FaUser, FaPaperPlane } from "react-icons/fa";
 import { createDonation, getCategories } from "@/lib/fetchData";
 import { authClient } from "@/lib/auth-client";
+import { toast } from "react-toastify";
 
 interface Category {
   _id: string;
@@ -68,9 +69,17 @@ const DonateForm = ({ helpSeekerId }: DonateFormProps) => {
 
     try {
       const result = await createDonation(donationData);
+      console.log("Donation API Response:", result);
+      if (!result.gatewayUrl) {
+        throw new Error("Payment gateway URL not found");
+      }
       window.location.href = result.gatewayUrl;
     } catch (error) {
-      setError(error instanceof Error ? error.message : "Something went wrong");
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "Payment failed. Please try again."
+      );
       setLoading(false);
     }
   };

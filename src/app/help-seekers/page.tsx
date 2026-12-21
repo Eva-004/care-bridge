@@ -2,8 +2,10 @@
 
 import HelpRequestCard from "@/components/cards/HelpRequestCard";
 import HelpRequestSearchAndFilters from "@/components/helpRequests/HelpRequestSearchAndFilters";
+import Pagination from "@/components/shared/Pagination";
+import { usePagination } from "@/hooks/usePagination";
 import { getCategories, getRequests } from "@/lib/fetchData";
-import { useEffect, useState } from "react";
+import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { FaSearch } from "react-icons/fa";
 
 interface Category {
@@ -39,6 +41,18 @@ const HelpSeekersPage = () => {
   const [helpRequests, setHelpRequests] = useState<HelpRequest[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
+  const {
+    paginatedItems: paginatedRequests,
+    currentPage,
+    totalPages,
+    setCurrentPage,
+  } = usePagination(helpRequests, 6);
+
+  const handleFiltersChange: Dispatch<SetStateAction<Filters>> = (value) => {
+    setFilters(value);
+    setCurrentPage(1);
+  };
+
   const [filters, setFilters] = useState<Filters>({
     search: "",
     category: "",
@@ -99,7 +113,7 @@ const HelpSeekersPage = () => {
         <HelpRequestSearchAndFilters
           filters={filters}
           categories={categories}
-          onFiltersChange={setFilters}
+          onFiltersChange={handleFiltersChange}
         />
         <div className="mx-auto w-11/12">
           {loading ? (
@@ -107,11 +121,19 @@ const HelpSeekersPage = () => {
               Loading help requests...
             </p>
           ) : helpRequests.length > 0 ? (
-            <div className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {helpRequests.map((request) => (
-                <HelpRequestCard key={request._id} request={request} />
-              ))}
-            </div>
+            <>
+              <div className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {paginatedRequests.map((request) => (
+                  <HelpRequestCard key={request._id} request={request} />
+                ))}
+              </div>
+
+              <Pagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                onPageChange={setCurrentPage}
+              />
+            </>
           ) : (
             <div className="rounded-2xl border border-dashed border-gray-200 bg-white px-5 py-16 text-center">
               <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#E8F1F3]">

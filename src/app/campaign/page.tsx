@@ -5,6 +5,8 @@ import { useEffect, useState } from "react";
 import { getCampaigns } from "@/lib/fetchData";
 import type { Campaign } from "@/types/campaign";
 import CampaignCard from "@/components/cards/CampaignCard";
+import { usePagination } from "@/hooks/usePagination";
+import Pagination from "@/components/shared/Pagination";
 
 const CampaignsPage = () => {
     const [campaigns, setCampaigns] = useState<Campaign[]>([]);
@@ -37,6 +39,19 @@ const CampaignsPage = () => {
     const completedCampaigns = campaigns.filter(
         (campaign) => campaign.date.slice(0, 10) < todayDate
     );
+    const {
+        paginatedItems: paginatedUpcomingCampaigns,
+        currentPage: upcomingPage,
+        totalPages: upcomingTotalPages,
+        setCurrentPage: setUpcomingPage,
+    } = usePagination(upcomingCampaigns, 6);
+
+    const {
+        paginatedItems: paginatedCompletedCampaigns,
+        currentPage: completedPage,
+        totalPages: completedTotalPages,
+        setCurrentPage: setCompletedPage,
+    } = usePagination(completedCampaigns, 6);
 
     return (
         <main className="min-h-screen w-11/12 mx-auto bg-[#F8F9FA] py-8">
@@ -78,14 +93,22 @@ const CampaignsPage = () => {
                             </div>
 
                             {upcomingCampaigns.length > 0 ? (
-                                <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-                                    {upcomingCampaigns.map((campaign) => (
-                                        <CampaignCard
-                                            key={campaign._id}
-                                            campaign={campaign}
-                                        />
-                                    ))}
-                                </div>
+                                <>
+                                    <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+                                        {paginatedUpcomingCampaigns.map((campaign) => (
+                                            <CampaignCard
+                                                key={campaign._id}
+                                                campaign={campaign}
+                                            />
+                                        ))}
+                                    </div>
+
+                                    <Pagination
+                                        currentPage={upcomingPage}
+                                        totalPages={upcomingTotalPages}
+                                        onPageChange={setUpcomingPage}
+                                    />
+                                </>
                             ) : (
                                 <div className="rounded-xl border border-dashed border-gray-300 bg-white px-5 py-12 text-center">
                                     <p className="font-medium text-[#1D2D44]">
@@ -112,14 +135,22 @@ const CampaignsPage = () => {
                             </div>
 
                             {completedCampaigns.length > 0 ? (
-                                <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-                                    {completedCampaigns.map((campaign) => (
-                                        <CampaignCard
-                                            key={campaign._id}
-                                            campaign={campaign}
-                                        />
-                                    ))}
-                                </div>
+                                <>
+                                    <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                                        {paginatedCompletedCampaigns.map((campaign) => (
+                                            <CampaignCard
+                                                key={campaign._id}
+                                                campaign={campaign}
+                                            />
+                                        ))}
+                                    </div>
+
+                                    <Pagination
+                                        currentPage={completedPage}
+                                        totalPages={completedTotalPages}
+                                        onPageChange={setCompletedPage}
+                                    />
+                                </>
                             ) : (
                                 <div className="rounded-xl border border-dashed border-gray-300 bg-white px-5 py-12 text-center">
                                     <p className="font-medium text-[#1D2D44]">
