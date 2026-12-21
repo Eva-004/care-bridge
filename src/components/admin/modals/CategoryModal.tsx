@@ -16,11 +16,13 @@ import { toast } from "react-toastify";
 interface CategoryModalProps {
   isOpen: boolean;
   setIsOpen: (open: boolean) => void;
+   onSuccess: () => void;
 }
 
 const CategoryModal = ({
   isOpen,
   setIsOpen,
+  onSuccess,
 }: CategoryModalProps) => {
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -54,6 +56,7 @@ const CategoryModal = ({
       toast.success("Category created successfully");
       formRef.current?.reset();
       setIsOpen(false);
+      onSuccess();
     } catch (error) {
       console.error(error);
       toast.error("Something went wrong");

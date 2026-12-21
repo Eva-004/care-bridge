@@ -3,6 +3,8 @@
 
 import AddCampaignModal from "@/components/admin/modals/AddCampaignModal";
 import CampaignCard from "@/components/cards/CampaignCard";
+import Pagination from "@/components/shared/Pagination";
+import { usePagination } from "@/hooks/usePagination";
 import { getCampaigns } from "@/lib/fetchData";
 import type { Campaign } from "@/types/campaign";
 import { useEffect, useState } from "react";
@@ -36,6 +38,20 @@ const CampaignsPage = () => {
     const completedCampaigns = campaigns.filter(
         (campaign) => campaign.date.slice(0, 10) < todayDate
     );
+    const {
+        paginatedItems: paginatedUpcoming,
+        currentPage: upcomingPage,
+        totalPages: upcomingTotalPages,
+        setCurrentPage: setUpcomingPage,
+    } = usePagination(upcomingCampaigns, 6);
+
+    const {
+        paginatedItems: paginatedCompleted,
+        currentPage: completedPage,
+        totalPages: completedTotalPages,
+        setCurrentPage: setCompletedPage,
+    } = usePagination(completedCampaigns, 6);
+
     return (
         <div className="min-h-full space-y-8 bg-[#F8F9FA] p-4 sm:p-6 lg:p-8">
 
@@ -71,11 +87,19 @@ const CampaignsPage = () => {
                         Upcoming
                     </span>
                 </div>
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-                    {upcomingCampaigns.map((campaign) => (
-                        <CampaignCard key={campaign._id} campaign={campaign} />
-                    ))}
-                </div>
+                <>
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                        {paginatedUpcoming.map((campaign) => (
+                            <CampaignCard key={campaign._id} campaign={campaign} />
+                        ))}
+                    </div>
+
+                    <Pagination
+                        currentPage={upcomingPage}
+                        totalPages={upcomingTotalPages}
+                        onPageChange={setUpcomingPage}
+                    />
+                </>
 
             </section>
 
@@ -94,12 +118,19 @@ const CampaignsPage = () => {
                         Completed
                     </span>
                 </div>
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-                    {completedCampaigns.map((campaign) => (
-                        <CampaignCard key={campaign._id} campaign={campaign} />
-                    ))}
-                </div>
+                <>
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                        {paginatedCompleted.map((campaign) => (
+                            <CampaignCard key={campaign._id} campaign={campaign} />
+                        ))}
+                    </div>
 
+                    <Pagination
+                        currentPage={completedPage}
+                        totalPages={completedTotalPages}
+                        onPageChange={setCompletedPage}
+                    />
+                </>
             </section>
 
         </div>

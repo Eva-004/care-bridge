@@ -3,10 +3,10 @@
 
 import { useEffect, useState } from "react";
 import { Button, Table } from "@heroui/react";
-import { Pencil } from "@gravity-ui/icons";
-import { BsTrash2 } from "react-icons/bs";
 import CategoryModal from "@/components/admin/modals/CategoryModal";
 import { getCategories } from "@/lib/fetchData";
+import EditCategoryModal from "@/components/admin/modals/EditCategoryModal";
+import DeleteCategoryModal from "@/components/admin/modals/DeleteCategoryModal";
 
 
 interface Category {
@@ -18,15 +18,16 @@ interface Category {
 
 const DonationCategories = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const[categories,setCategories]=useState<Category[]>([]);
-  useEffect(()=>{
-    const fetchCategories = async()=>{
-        const data = await getCategories();
-        setCategories(data);
-    }
+  const [categories, setCategories] = useState<Category[]>([]);
+  const fetchCategories = async () => {
+    const data = await getCategories();
+    setCategories(data);
+  };
+
+  useEffect(() => {
     fetchCategories();
-  },[]);
- console.log(categories);
+  }, []);
+  console.log(categories);
   return (
     <div className="w-11/12 mx-auto py-4">
       <div className="mb-5 flex items-center justify-between gap-3">
@@ -35,13 +36,14 @@ const DonationCategories = () => {
             Donation Categories
           </h2>
           <p className="mt-1 text-sm text-gray-500">
-           Manage categories for donation and help requests.
+            Manage categories for donation and help requests.
           </p>
         </div>
 
         <CategoryModal
           isOpen={isOpen}
           setIsOpen={setIsOpen}
+          onSuccess={fetchCategories}
         />
       </div>
 
@@ -76,23 +78,15 @@ const DonationCategories = () => {
 
                   <Table.Cell>
                     <div className="flex items-center gap-1">
-                      <Button
-                        isIconOnly
-                        size="sm"
-                       className={'bg-white'}
-                        aria-label="Edit category"
-                      >
-                        <Pencil  className="text-[#0F4C5C]" />
-                      </Button>
+                      <EditCategoryModal
+                        category={category}
+                        onSuccess={fetchCategories}
+                      />
 
-                      <Button
-                        isIconOnly
-                        size="sm"
-                       className={'bg-white'}
-                        aria-label="Delete category"
-                      >
-                        <BsTrash2 className="text-red-500" />
-                      </Button>
+                      <DeleteCategoryModal
+                        category={category}
+                        onSuccess={fetchCategories}
+                      />
                     </div>
                   </Table.Cell>
                 </Table.Row>
