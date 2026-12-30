@@ -84,7 +84,7 @@ const Banner = () => {
 
           <div className="mt-7 flex flex-wrap gap-4">
             <Link
-              href="/get-help"
+              href="/help-request"
               className="flex items-center gap-2 rounded-lg bg-[#FB8B24] px-6 py-3 font-medium text-white transition hover:bg-[#E36414]"
             >
               Get Help
@@ -92,7 +92,7 @@ const Banner = () => {
             </Link>
 
             <Link
-              href="/help-requests"
+              href="/help-seekers"
               className="flex items-center gap-2 rounded-lg border border-[#0F4C5C] px-6 py-3 font-medium text-[#0F4C5C] transition hover:bg-[#0F4C5C] hover:text-white"
             >
               Explore Help Requests

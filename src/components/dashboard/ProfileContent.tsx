@@ -1,18 +1,42 @@
 "use client";
 import { Avatar, Button, Card, Chip } from "@heroui/react";
-import { FiEdit2, FiMapPin, FiMail, FiPhone, FiCalendar, FiUsers, FiCamera } from "react-icons/fi";
+import {  FiMapPin, FiMail, FiPhone, FiCalendar, FiUsers} from "react-icons/fi";
 import type { ProfileContentProps } from "@/types/profile";
 import ProfilePicture from "./ProfilePicture";
 import { authClient } from "@/lib/auth-client";
 import EditProfileModal from "./EditProfileModal";
+import { useEffect, useState } from "react";
+import { getCategories } from "@/lib/fetchData";
 
 interface InfoProps {
     icon: React.ReactNode;
     label: string;
     value: string;
 }
+interface CampaignCategory {
+    _id: string;
+    name: string;
+    description: string;
+}
 
 const ProfileContent = ({ profile, roles, isOwnProfile, onEdit }: ProfileContentProps) => {
+    const [categories, setCategories] = useState<CampaignCategory[]>([]);
+    const [selectedCategories, setSelectedCategories] = useState<string[]>(
+        profile.campaignPreferences || []
+    );
+    const [savingPreferences, setSavingPreferences] = useState(false);
+    const [preferenceMessage, setPreferenceMessage] = useState("");
+
+    const fetchCategories = async () => {
+        const data = await getCategories();
+        setCategories(data);
+    };
+
+    useEffect(() => {
+        fetchCategories();
+    }, []);
+    
+
     const role = roles.find((item) => item.slug === profile.role);
     const memberSince = new Date(profile.createdAt).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
 
@@ -23,7 +47,7 @@ const ProfileContent = ({ profile, roles, isOwnProfile, onEdit }: ProfileContent
 
         if (error) {
             throw new Error(error.message || "Failed to update profile picture");
-              
+
         }
     };
     const handleProfileUpdate = async (formData: {
@@ -38,7 +62,38 @@ const ProfileContent = ({ profile, roles, isOwnProfile, onEdit }: ProfileContent
             throw new Error(error.message || "Update failed");
         }
 
-      
+
+    };
+
+    const handleCategoryChange = (categoryId: string) => {
+        setSelectedCategories((prev) =>
+            prev.includes(categoryId)
+                ? prev.filter((id) => id !== categoryId)
+                : [...prev, categoryId]
+        );
+    };
+
+    const handleSavePreferences = async () => {
+        setSavingPreferences(true);
+        setPreferenceMessage("");
+
+        try {
+            const { error } = await authClient.updateUser({
+                campaignPreferences: selectedCategories,
+            });
+
+            if (error) {
+                throw new Error(error.message || "Failed to save preferences");
+            }
+
+            setPreferenceMessage("Preferences saved successfully!");
+        } catch (error) {
+            setPreferenceMessage(
+                error instanceof Error ? error.message : "Something went wrong"
+            );
+        } finally {
+            setSavingPreferences(false);
+        }
     };
 
     return (
@@ -77,12 +132,12 @@ const ProfileContent = ({ profile, roles, isOwnProfile, onEdit }: ProfileContent
                             </div>
                         </div>
                         {isOwnProfile ? (
-                            
-                                <EditProfileModal
-                                    user={profile}
-                                    onUpdate={handleProfileUpdate}
-                                />
-                            
+
+                            <EditProfileModal
+                                user={profile}
+                                onUpdate={handleProfileUpdate}
+                            />
+
                         ) : null}
                     </div>
                     {profile.bio && <p className="mt-5 max-w-2xl text-sm leading-7 text-gray-600">{profile.bio}</p>}
@@ -120,6 +175,68 @@ const ProfileContent = ({ profile, roles, isOwnProfile, onEdit }: ProfileContent
                     </div>
                 </Card>
             </div>
+            {isOwnProfile && (
+                <Card className="border border-gray-100">
+                    <div className="space-y-5 p-5 sm:p-6">
+                        <div>
+                            <h2 className="text-lg font-bold text-[#1D2D44]">
+                                Campaign Preferences
+                            </h2>
+                            <p className="mt-1 text-sm text-gray-500">
+                                Select the donation categories you are interested in.
+                                We will notify you about matching campaigns in your location.
+                            </p>
+                        </div>
+
+                        <div className="grid gap-3 sm:grid-cols-2">
+                            {categories.map((category) => (
+                                <label
+                                    key={category._id}
+                                    className="flex cursor-pointer items-start gap-3 rounded-lg border border-gray-200 p-3 hover:border-[#0F4C5C]"
+                                >
+                                    <input
+                                        type="checkbox"
+                                        checked={selectedCategories.includes(category._id)}
+                                        onChange={() => handleCategoryChange(category._id)}
+                                        className="mt-1 accent-[#0F4C5C]"
+                                    />
+
+                                    <div>
+                                        <p className="text-sm font-semibold text-[#1D2D44]">
+                                            {category.name}
+                                        </p>
+                                        <p className="mt-1 text-xs text-gray-500">
+                                            {category.description}
+                                        </p>
+                                    </div>
+                                </label>
+                            ))}
+                        </div>
+
+                        {categories.length === 0 && (
+                            <p className="text-sm text-gray-500">
+                                No donation categories available.
+                            </p>
+                        )}
+
+                        <div className="flex flex-wrap items-center gap-3">
+                            <Button
+                                onPress={handleSavePreferences}
+                                isDisabled={savingPreferences}
+                                className="bg-[#0F4C5C] text-white"
+                            >
+                                {savingPreferences ? "Saving..." : "Save Preferences"}
+                            </Button>
+
+                            {preferenceMessage && (
+                                <p className="text-sm text-gray-600">
+                                    {preferenceMessage}
+                                </p>
+                            )}
+                        </div>
+                    </div>
+                </Card>
+            )}
         </div>
     );
 };

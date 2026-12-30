@@ -8,17 +8,17 @@ export const auth = betterAuth({
   database: mongodbAdapter(db, {
     client
   }),
-   emailAndPassword: { 
-    enabled: true, 
+  emailAndPassword: {
+    enabled: true,
   },
-   socialProviders: {
-        google: { 
-            clientId: process.env.GOOGLE_CLIENT_ID as string, 
-            clientSecret: process.env.GOOGLE_CLIENT_SECRET as string, 
-        }, 
+  socialProviders: {
+    google: {
+      clientId: process.env.GOOGLE_CLIENT_ID as string,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
     },
+  },
 
-    user: {
+  user: {
     additionalFields: {
       role: {
         type: "string",
@@ -38,6 +38,12 @@ export const auth = betterAuth({
       bio: {
         type: "string",
         required: false,
+        input: true,
+      },
+      campaignPreferences: {
+        type: "string[]",
+        required: false,
+        defaultValue: [],
         input: true,
       },
     },

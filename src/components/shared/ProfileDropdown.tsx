@@ -33,7 +33,7 @@ const ProfileDropdown = ({ handleLogOut, image, name, email, role }: ProfileDrop
         </Avatar>
       </Dropdown.Trigger>
 
-      <Dropdown.Popover className="w-[calc(100vw-2rem)] max-w-xs sm:w-80">
+      <Dropdown.Popover className="w-[calc(100vw-2rem)] max-w-xs sm:w-80  bg-white text-black">
         <div className="px-3 pt-3 pb-1">
           <div className="flex items-center gap-2 min-w-0">
             <Link
@@ -53,11 +53,11 @@ const ProfileDropdown = ({ handleLogOut, image, name, email, role }: ProfileDrop
             </Link>
 
             <div className="flex flex-col min-w-0 flex-1">
-              <p className="text-sm font-medium truncate">
+              <p className="text-sm font-medium truncate text-black">
                 {name}
               </p>
 
-              <p className="text-xs text-gray-500 truncate">
+              <p className="text-xs text-black truncate">
                 {email}
               </p>
             </div>
@@ -68,10 +68,11 @@ const ProfileDropdown = ({ handleLogOut, image, name, email, role }: ProfileDrop
           <Dropdown.Item
             key="dashboard"
             href={`/dashboard/${role}`}
+              className="text-black"
           >
             <div className="flex items-center gap-2">
               <Gear className="size-4 shrink-0" />
-              <span>Dashboard</span>
+              <span className="text-black">Dashboard</span>
             </div>
           </Dropdown.Item>
 
@@ -81,7 +82,7 @@ const ProfileDropdown = ({ handleLogOut, image, name, email, role }: ProfileDrop
             onClick={handleLogOut}
           >
             <div className="flex items-center justify-between w-full gap-2">
-              <span>Log Out</span>
+              <span className="text-red-500">Log Out</span>
 
               <ArrowRightFromSquare className="size-4 shrink-0 text-red-500" />
             </div>

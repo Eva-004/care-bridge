@@ -53,6 +53,7 @@ const ProfilePage = () => {
         bio: user.bio || "",
         phone: user.phone || "",
         location: user.location || "",
+        campaignPreferences: user.campaignPreferences || [],
         createdAt: new Date(user.createdAt).toISOString(),
     };
 

@@ -15,6 +15,7 @@ export interface UserProfile {
   bio?: string;
   phone?: string;
   location?: string;
+  campaignPreferences?: string[];
   createdAt: string;
 }
 

@@ -1,6 +1,7 @@
 
 "use client";
 
+import { getCategories } from "@/lib/fetchData";
 import { uploadImage } from "@/lib/upload";
 import { Plus } from "@gravity-ui/icons";
 import {
@@ -16,8 +17,14 @@ import {
     TextField,
     useOverlayState,
 } from "@heroui/react";
-import { ChangeEvent, FormEvent, useRef, useState } from "react";
+import { ChangeEvent, FormEvent, useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
+
+interface CampaignCategory {
+    _id: string;
+    name: string;
+    description: string;
+}
 
 const AddCampaignModal = () => {
     const modal = useOverlayState();
@@ -29,7 +36,18 @@ const AddCampaignModal = () => {
     const [campaignDate, setCampaignDate] = useState<DateValue | null>(null);
     const [imageFile, setImageFile] = useState<File | null>(null);
     const [campaignTime, setCampaignTime] = useState("");
+    const [categories, setCategories] = useState<CampaignCategory[]>([]);
+    const [categoryId, setCategoryId] = useState("");
     const [loading, setLoading] = useState(false);
+
+    useEffect(() => {
+        const fetchCategories = async () => {
+            const data = await getCategories();
+            setCategories(data);
+        };
+
+        fetchCategories();
+    }, []);
 
     const resetForm = () => {
         setTitle("");
@@ -37,6 +55,7 @@ const AddCampaignModal = () => {
         setLocation("");
         setCampaignDate(null);
         setImageFile(null);
+        setCategoryId("");
 
         if (fileInputRef.current) {
             fileInputRef.current.value = "";
@@ -67,6 +86,7 @@ const AddCampaignModal = () => {
                         date: campaignDate?.toString(),
                         time: campaignTime,
                         location,
+                        categoryId,
                     }),
                 }
             );
@@ -240,6 +260,26 @@ const AddCampaignModal = () => {
                                         placeholder="e.g. Sylhet, Bangladesh"
                                         className="h-11 w-full rounded-lg border border-gray-200 bg-white px-3 text-sm"
                                     />
+                                </TextField>
+                                <TextField className="w-full gap-1.5" name="category">
+                                    <Label className="text-sm font-medium text-[#1D2D44]">
+                                        Campaign Category
+                                    </Label>
+
+                                    <select
+                                        value={categoryId}
+                                        onChange={(e) => setCategoryId(e.target.value)}
+                                        required
+                                        className="h-11 w-full rounded-lg border border-gray-200 bg-white px-3 text-sm"
+                                    >
+                                        <option value="">Select a category</option>
+
+                                        {categories.map((category) => (
+                                            <option key={category._id} value={category._id}>
+                                                {category.name}
+                                            </option>
+                                        ))}
+                                    </select>
                                 </TextField>
 
                                 <Modal.Footer className="sm:col-span-2">

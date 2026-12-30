@@ -40,7 +40,7 @@ const helpOptions = [
       "Join collective efforts and support ongoing causes.",
     image: "/images/community-campaigns.jpg",
     imageAlt: "Volunteers helping people in their community",
-    link: "/campaigns",
+    link: "/campaign",
     action: "View Campaigns",
     color: "bg-[#E8F2F5] text-[#0F4C5C]",
   },
